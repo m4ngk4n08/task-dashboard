@@ -1,0 +1,48 @@
+<article class="task-card" [attr.data-priority]="task().priority">
+      <div class="task-card__header">
+        <h3 class="task-card__title">{{ task().title }}</h3>
+        <button
+          class="task-card__delete-btn"
+          (click)="delete.emit(task().id)"
+          [attr.aria-label]="'Delete task: ' + task().title"
+          type="button"
+        >
+          ✕
+        </button>
+      </div>
+      
+      <p class="task-card__description">{{ task().description }}</p>
+      
+      <div class="task-card__meta">
+        @if (task().assignee) {
+          <div class="task-card__assignee">
+            <img
+              ngSrc="/assets/avatar-placeholder.png"
+              width="24"
+              height="24"
+              alt=""
+              class="task-card__avatar"
+            />
+            <span>{{ task().assignee }}</span>
+          </div>
+        }
+        
+        @if (task().dueDate) {
+          <div class="task-card__due-date" [attr.aria-label]="'Due date: ' + (task().dueDate | date)">
+            📅 {{ task().dueDate | date }}
+          </div>
+        }
+        
+        <select
+          class="task-card__status"
+          [value]="task().status"
+          (change)="statusChange.emit($any($event.target).value)"
+          [attr.aria-label]="'Change status for task: ' + task().title"
+        >
+          <option value="todo">To Do</option>
+          <option value="in-progress">In Progress</option>
+          <option value="review">Review</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+    </article>

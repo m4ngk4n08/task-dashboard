@@ -1,0 +1,59 @@
+<form [formGroup]="taskForm" (ngSubmit)="onsubmit()" class="task-form">
+      <div class="task-form__field">
+        <label for="title" class="task-form__label">Title *</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          class="task-form__input"
+          [attr.aria-invalid]="titleControl.invalid && titleControl.touched"
+          [attr.aria-describedby]="titleControl.invalid ? 'title-error' : null"
+        />
+        @if (titleControl.invalid && titleControl.touched) {
+          <div id="title-error" class="task-form__error" role="alert">
+            Title is required
+          </div>
+        }
+      </div>
+      
+      <div class="task-form__field">
+        <label for="description" class="task-form__label">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="task-form__textarea"
+          rows="3"
+        ></textarea>
+      </div>
+      
+      <div class="task-form__row">
+        <div class="task-form__field">
+          <label for="priority" class="task-form__label">Priority</label>
+          <select id="priority" formControlName="priority" class="task-form__select">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+        
+        <div class="task-form__field">
+          <label for="dueDate" class="task-form__label">Due Date</label>
+          <input
+            id="dueDate"
+            type="date"
+            formControlName="dueDate"
+            class="task-form__input"
+          />
+        </div>
+      </div>
+      
+      <button
+        type="submit"
+        class="task-form__submit"
+        [disabled]="taskForm.invalid"
+        [attr.aria-disabled]="taskForm.invalid"
+      >
+        Add Task
+      </button>
+    </form>

@@ -1,0 +1,58 @@
+<div class="dashboard">
+      <header class="dashboard__header">
+        <h1>Task Dashboard</h1>
+        
+        <div class="dashboard__stats">
+          <div class="stat-card">
+            <span class="stat-card__label">Total Tasks</span>
+            <span class="stat-card__value">{{ service.stats().total }}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Completed</span>
+            <span class="stat-card__value">{{ service.stats().completed }}</span>
+          </div>
+           <div class="stat-card">
+            <span class="stat-card__label">In Progress</span>
+            <span class="stat-card__value">{{ service.stats().inProgress }}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Completion Rate</span>
+            <span class="stat-card__value">{{ service.stats().completionRate | number:'1.0-0' }}%</span>
+          </div>
+        </div>
+        
+        <div class="dashboard__controls">
+          <div class="filter-group">
+            <label for="status-filter" class="filter-group__label">Status Filter</label>
+            <select
+              id="status-filter"
+              [value]="service.filterStatus() ?? ''"
+              (change)="handleFilterChange($any($event.target).value)"
+              class="filter-group__select"
+            >
+              <option value="">All</option>
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="review">Review</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label for="search" class="filter-group__label">Search</label>
+            <input
+              id="search"
+              type="search"
+              [value]="service.searchQuery()"
+              (input)="handleSearchChange($any($event.target).value)"
+              placeholder="Search tasks..."
+              class="filter-group__input"
+            />
+          </div>
+        </div>
+      </header>
+      
+      <app-task-form (taskCreated)="handleTaskCreated($event)" />
+      <app-task-list />
+      <app-task-stats />
+    </div>

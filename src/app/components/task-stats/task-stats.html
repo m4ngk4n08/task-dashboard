@@ -1,0 +1,127 @@
+<div class="circular-stats" role="region" aria-label="Task Statistics Dashboard">
+  <div class="stats-grid">
+    <!-- Completion Rate Donut -->
+    <div class="stat-circle" 
+         tabindex="0"
+         role="figure"
+         [attr.aria-label]="'Completion rate: ' + service.stats().completionRate.toFixed(0) + '%'">
+      <div class="donut-container">
+        <svg class="donut-chart" viewBox="0 0 100 100">
+          <circle class="donut-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="donut-progress" 
+                  cx="50" cy="50" r="42"
+                  [style.stroke-dasharray]="getCircumference()"
+                  [style.stroke-dashoffset]="getOffset(service.stats().completionRate)"
+                  stroke="#22c55e">
+          </circle>
+          <text x="50" y="50" text-anchor="middle" dy="-.3em" class="donut-percentage">
+            {{ service.stats().completionRate.toFixed(0) }}%
+          </text>
+          <text x="50" y="62" text-anchor="middle" dy=".3em" class="donut-label">
+            Complete
+          </text>
+        </svg>
+      </div>
+      <div class="donut-sub-label">{{ service.stats().completed }} / {{ service.stats().total }} tasks</div>
+    </div>
+    
+    <!-- Total Tasks Donut -->
+    <div class="stat-circle" 
+         tabindex="0"
+         role="figure"
+         [attr.aria-label]="'Total tasks: ' + service.stats().total">
+      <div class="donut-container">
+        <svg class="donut-chart" viewBox="0 0 100 100">
+          <circle class="donut-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="donut-progress" 
+                  cx="50" cy="50" r="42"
+                  [style.stroke-dasharray]="getCircumference()"
+                  [style.stroke-dashoffset]="getOffset(100)"
+                  stroke="#3b82f6">
+          </circle>
+          <text x="50" y="50" text-anchor="middle" dy="-.3em" class="donut-percentage">
+            {{ service.stats().total }}
+          </text>
+          <text x="50" y="62" text-anchor="middle" dy=".3em" class="donut-label">
+            Total Tasks
+          </text>
+        </svg>
+      </div>
+    </div>
+    
+    <!-- High Priority Donut -->
+    <div class="stat-circle" 
+         tabindex="0"
+         role="figure"
+         [attr.aria-label]="'High priority tasks: ' + service.stats().highPriority">
+      <div class="donut-container">
+        <svg class="donut-chart" viewBox="0 0 100 100">
+          <circle class="donut-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="donut-progress" 
+                  cx="50" cy="50" r="42"
+                  [style.stroke-dasharray]="getCircumference()"
+                  [style.stroke-dashoffset]="getOffset(service.stats().highPriority / service.stats().total * 100)"
+                  stroke="#f97316">
+          </circle>
+          <text x="50" y="50" text-anchor="middle" dy="-.3em" class="donut-percentage">
+            {{ service.stats().highPriority }}
+          </text>
+          <text x="50" y="62" text-anchor="middle" dy=".3em" class="donut-label">
+            High Priority
+          </text>
+        </svg>
+      </div>
+      <div class="donut-sub-label">{{ (service.stats().highPriority / service.stats().total * 100).toFixed(0) }}% of total</div>
+    </div>
+    
+    <!-- Overdue Donut -->
+    <div class="stat-circle" 
+         tabindex="0"
+         role="figure"
+         [attr.aria-label]="'Overdue tasks: ' + service.stats().overdue">
+      <div class="donut-container">
+        <svg class="donut-chart" viewBox="0 0 100 100">
+          <circle class="donut-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="donut-progress" 
+                  cx="50" cy="50" r="42"
+                  [style.stroke-dasharray]="getCircumference()"
+                  [style.stroke-dashoffset]="getOffset(service.stats().overdue / service.stats().total * 100)"
+                  stroke="#ef4444">
+          </circle>
+          <text x="50" y="50" text-anchor="middle" dy="-.3em" class="donut-percentage">
+            {{ service.stats().overdue }}
+          </text>
+          <text x="50" y="62" text-anchor="middle" dy=".3em" class="donut-label">
+            Overdue
+          </text>
+        </svg>
+      </div>
+      <div class="donut-sub-label">{{ (service.stats().overdue / service.stats().total * 100).toFixed(0) }}% of total</div>
+    </div>
+    
+    <!-- In Progress Donut (Example of adding more stats) -->
+    <div class="stat-circle" 
+         tabindex="0"
+         role="figure"
+         [attr.aria-label]="'In progress tasks: ' + service.stats().inProgress">
+      <div class="donut-container">
+        <svg class="donut-chart" viewBox="0 0 100 100">
+          <circle class="donut-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="donut-progress" 
+                  cx="50" cy="50" r="42"
+                  [style.stroke-dasharray]="getCircumference()"
+                  [style.stroke-dashoffset]="getOffset(service.stats().inProgress / service.stats().total * 100)"
+                  stroke="#8b5cf6">
+          </circle>
+          <text x="50" y="50" text-anchor="middle" dy="-.3em" class="donut-percentage">
+            {{ service.stats().inProgress }}
+          </text>
+          <text x="50" y="62" text-anchor="middle" dy=".3em" class="donut-label">
+            In Progress
+          </text>
+        </svg>
+      </div>
+      <div class="donut-sub-label">{{ (service.stats().inProgress / service.stats().total * 100).toFixed(0) }}% of total</div>
+    </div>
+  </div>
+</div>

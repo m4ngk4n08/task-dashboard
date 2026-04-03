@@ -1,0 +1,15 @@
+.task-list {
+    padding: 1rem;
+}
+
+.task-list__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.task-list__empty {
+    text-align: center;
+    padding: 3rem;
+    color: #6b7280;
+}

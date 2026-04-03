@@ -1,0 +1,17 @@
+<div class="task-list">
+      @if (service.filteredTask().length === 0) {
+        <div class="task-list__empty" role="status">
+          <p>No tasks found</p>
+        </div>
+      } @else {
+        <div class="task-list__grid">
+          @for (task of service.filteredTask(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (statusChange)="handleStatusChange(task.id, $event)"
+              (delete)="handleDelete($event)"
+            />
+          }
+        </div>
+      }
+</div>
